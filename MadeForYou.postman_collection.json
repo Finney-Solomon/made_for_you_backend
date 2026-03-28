@@ -1,0 +1,268 @@
+{
+  "info": {
+    "name": "MadeForYou API",
+    "_postman_id": "madeforyou-api-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "End-to-end test collection for MadeForYou"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:54321/api/v1"
+    },
+    {
+      "key": "storeId",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "requestId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/signup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Finney Solomon\",\n  \"email\": \"finney@example.com\",\n  \"password\": \"StrongPass@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login as Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@madeforyou.local\",\n  \"password\": \"StrongPass@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Session",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/session"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marketplace",
+      "item": [
+        {
+          "name": "Featured",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/marketplace/featured"
+          }
+        },
+        {
+          "name": "Creators",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/marketplace/creators"
+          }
+        },
+        {
+          "name": "Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/marketplace/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Creator Flow",
+      "item": [
+        {
+          "name": "Apply Creator",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/creator/apply",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeName\": \"My Creator Store\",\n  \"slug\": \"my-creator-store\",\n  \"category\": \"gifts\",\n  \"description\": \"I create personalized handcrafted gift items.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "My Store",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/stores/me/current"
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeId\": \"{{storeId}}\",\n  \"title\": \"Custom Name Frame\",\n  \"description\": \"Wooden personalized frame\",\n  \"price\": 1499,\n  \"stock\": 20,\n  \"category\": \"decor\",\n  \"images\": [\n    \"https://example.com/img.jpg\"\n  ],\n  \"customizationEnabled\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Flow",
+      "item": [
+        {
+          "name": "Add To Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/cart/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Cart",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cart"
+          }
+        },
+        {
+          "name": "Checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/orders/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shippingAddress\": {\n    \"fullName\": \"Finney Solomon\",\n    \"phone\": \"9999999999\",\n    \"line1\": \"Ameerpet\",\n    \"line2\": \"\",\n    \"city\": \"Hyderabad\",\n    \"state\": \"Telangana\",\n    \"pincode\": \"500016\",\n    \"country\": \"India\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Custom Request Flow",
+      "item": [
+        {
+          "name": "Create Custom Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/custom-requests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeId\": \"{{storeId}}\",\n  \"title\": \"Wedding Gift Box\",\n  \"description\": \"Need premium custom wedding gift box\",\n  \"personalizationText\": \"Rahul & Priya\",\n  \"budget\": 5000,\n  \"expectedDate\": \"2026-04-15\",\n  \"referenceImage\": \"https://example.com/ref.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List My Custom Requests",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/custom-requests/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Flow",
+      "item": [
+        {
+          "name": "Login as Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@madeforyou.local\",\n  \"password\": \"StrongPass@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Overview",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/overview"
+          }
+        },
+        {
+          "name": "List Stores",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/stores"
+          }
+        }
+      ]
+    }
+  ]
+}

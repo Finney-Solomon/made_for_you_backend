@@ -1,0 +1,103 @@
+openapi: 3.0.0
+info:
+  title: MadeForYou API
+  version: 1.0.0
+  description: Comprehensive API for the MadeForYou creator commerce platform.
+
+servers:
+  - url: http://api.madeforyou.local/api/v1
+    description: Local development server
+
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: mfy_access
+
+security:
+  - CookieAuth: []
+
+paths:
+  /auth/session:
+    get:
+      summary: Get current session
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+
+  /auth/signup:
+    post:
+      summary: Create a new account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                email: { type: string }
+                password: { type: string }
+      responses:
+        201:
+          description: Created
+
+  /auth/login:
+    post:
+      summary: Login to account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        200:
+          description: OK
+
+  /marketplace/products:
+    get:
+      summary: List all products in marketplace
+      responses:
+        200:
+          description: OK
+
+  /stores/me/current:
+    get:
+      summary: Get current user's store
+      responses:
+        200:
+          description: OK
+
+  /creator/apply:
+    post:
+      summary: Apply for a creator store
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                storeName: { type: string }
+                slug: { type: string }
+                category: { type: string }
+                description: { type: string }
+      responses:
+        201:
+          description: Created
+
+  /admin/overview:
+    get:
+      summary: Get platform analytics (Admin only)
+      responses:
+        200:
+          description: OK
+        403:
+          description: Forbidden
